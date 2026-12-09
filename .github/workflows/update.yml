@@ -119,6 +119,27 @@ jobs:
           echo "Latest Vigara release with an APK: $TAG"
           gh release download "$TAG" --repo deranjer/vigara             --pattern '*.apk' --dir repo/ --clobber
 
+      # Litara 2.x (litara-app/litara) attaches litara-X.Y.Z-full.apk (Chromecast) and
+      # litara-X.Y.Z-fdroid.apk (Cast-free) to each release; both are com.litara, so only one
+      # goes in the index. Change LITARA_FLAVOR to fdroid to publish the Cast-free build.
+      # Matching the name also skips v1.39.2's litara-android.apk (the old com.litara.mobile app).
+      - name: Download Litara APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+          LITARA_FLAVOR: full
+        run: |
+          mkdir -p repo
+          PATTERN="litara-*-${LITARA_FLAVOR}.apk"
+          TAG=$(gh api 'repos/litara-app/litara/releases?per_page=100' \
+            -q 'first(.[] | select(.draft | not) | select(.prerelease | not) | select(any(.assets[]; .name | startswith("litara-") and endswith("-\(env.LITARA_FLAVOR).apk")))) | .tag_name')
+          # Warn instead of failing, so the other apps still publish before Litara's first APK release.
+          if [ -z "$TAG" ] || [ "$TAG" = "null" ]; then
+            echo "::warning::No Litara release with a ${PATTERN} asset yet; skipping Litara" && exit 0
+          fi
+          echo "Latest Litara release with an APK: $TAG"
+          gh release download "$TAG" --repo litara-app/litara \
+            --pattern "$PATTERN" --dir repo/ --clobber
+
       # Restore signing material; passwords are appended so they never sit in git
       - name: Restore keystore & secrets
         env:
