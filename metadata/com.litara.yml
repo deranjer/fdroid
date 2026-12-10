@@ -1,0 +1,19 @@
+Categories:
+  - Reading
+License: AGPL-3.0-or-later
+AuthorName: deranjer
+Name: Litara
+Summary: Self-hosted ebook, audiobook and podcast library client
+Description: |
+  Native Android client for Litara, a self-hosted ebook, audiobook and podcast
+  library server. Browse and search your library, read EPUBs, PDFs and comics,
+  listen to audiobooks and podcasts with background playback, sleep timer,
+  Android Auto and Chromecast, and keep your progress in sync with your own
+  server, offline too.
+
+WebSite: https://github.com/litara-app/litara
+SourceCode: https://github.com/litara-app/litara
+IssueTracker: https://github.com/litara-app/litara/issues
+
+# Prebuilt APKs are pulled from GitHub Releases; fdroid does not build from source.
+UpdateCheckMode: None
